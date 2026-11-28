@@ -3,17 +3,17 @@
 
 /// Image id of the committed guest ELF, as the words risc0 verifies against.
 pub const WICKRA_ZK_GUEST_ID: [u32; 8] = [
-    0xdacb_f4fe,
-    0x16ab_984a,
-    0x0b2c_6c2d,
-    0xcf38_5915,
-    0x7f2d_7c89,
-    0x7f6b_a4ad,
-    0xc195_3065,
-    0xc987_165f,
+    0xbe78_d25a,
+    0xae2d_b8e6,
+    0x7251_1894,
+    0xb5a8_9eb1,
+    0x6276_0278,
+    0xce9b_1cfd,
+    0x5cdd_d86a,
+    0x7b0b_e7c6,
 ];
 
 /// The same image id as lower-case hex -- what a verifier pins and a
 /// release names. `wickra_zk_host::guest_id()` returns exactly this.
 pub const WICKRA_ZK_GUEST_ID_HEX: &str =
-    "fef4cbda4a98ab162d6c2c0b155938cf897c2d7fada46b7f653095c15f1687c9";
+    "5ad278bee6b82dae94185172b19ea8b578027662fd1c9bce6ad8dd5cc6e70b7b";

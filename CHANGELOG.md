@@ -16,6 +16,12 @@ A release of the build and release pipeline; the library code is unchanged.
   =0.2.3, `wickra-proof-core` =0.2.2 -> =0.2.3 -- the exact pins this repository
   keeps on its siblings move to the versions those repositories release in the
   same train, and every tracked lockfile follows.
+- **The guest follows them too.** Its manifest pins and lock take the same
+  releases, so the guest is rebuilt from the `guest-build` job's reproducible
+  artefact and the image id moves from `fef4cbda…` to
+  **`5ad278bee6b82dae94185172b19ea8b578027662fd1c9bce6ad8dd5cc6e70b7b`**. The
+  committed real receipt (`golden/proofs/momentum.json`) is re-proved for the
+  new guest; its journal is unchanged apart from the `guest_id` it carries.
 - **The Maven sources jar no longer carries the native libraries.** The release
   workflow stages every platform's library into the resources before the
   deploy, and the sources jar packed them a second time. A release's size on
