@@ -14,7 +14,7 @@
     <Authors>kingchenc</Authors>
     <Description>Zero-knowledge proofs of backtest performance for .NET over the Wickra C ABI: create a Prover, prove a (strategy, candles) pair to a RISC Zero receipt and a public journal, and verify a receipt without seeing the data or the strategy behind it.</Description>
     <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/wickra-lib/wickra-zk</PackageProjectUrl>
+    <PackageProjectUrl>https://zk.wickra.org</PackageProjectUrl>
     <RepositoryUrl>https://github.com/wickra-lib/wickra-zk</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>trading;backtest;proof;determinism;blake3;ffi;native</PackageTags>

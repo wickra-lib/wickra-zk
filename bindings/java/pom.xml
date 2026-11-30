@@ -11,7 +11,7 @@
 
   <name>wickra-zk</name>
   <description>Zero-knowledge proofs of backtest performance for the JVM over the Wickra C ABI (FFM/Panama): Prove a backtest in zero knowledge over the Wickra C ABI: create a Prover, prove a (spec, data) pair to a RISC Zero receipt and a public journal, and verify a receipt without seeing the data or the strategy behind it.</description>
-  <url>https://github.com/wickra-lib/wickra-zk</url>
+  <url>https://zk.wickra.org</url>
 
   <licenses>
     <license>
