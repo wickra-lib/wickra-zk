@@ -106,6 +106,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-zk>
 - **Docs** (guides, spec reference, cookbook): <https://zk.wickra.org>
+- **Go API page:** <https://zk.wickra.org/api/go>
 - **Runnable example:** [`examples/go/`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/go)
 
 Wickra ZK ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any

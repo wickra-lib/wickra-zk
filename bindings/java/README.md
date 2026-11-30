@@ -109,6 +109,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-zk>
 - **Docs** (guides, spec reference, cookbook): <https://zk.wickra.org>
+- **Java API page:** <https://zk.wickra.org/api/java>
 - **Runnable example:** [`examples/java/`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/java)
 
 Wickra ZK ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
