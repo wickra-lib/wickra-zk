@@ -76,6 +76,7 @@ repository and the documentation site:
 
 - **Repository:** <https://github.com/wickra-lib/wickra-zk>
 - **Docs** (guides, spec reference, cookbook): <https://zk.wickra.org>
+- **C# API page:** <https://zk.wickra.org/api/csharp>
 - **Runnable example:** [`examples/csharp/`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/csharp)
 
 Wickra ZK ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any

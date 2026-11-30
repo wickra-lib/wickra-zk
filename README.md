@@ -36,6 +36,8 @@ data-driven core also powers
 [wickra-verify](https://github.com/wickra-lib/wickra-verify) and 20 more — see
 [the full list](https://github.com/wickra-lib).
 
+**Site:** [zk.wickra.org](https://zk.wickra.org) — install per language, API pages, benchmarks · **Core docs:** [docs.wickra.org](https://docs.wickra.org) — the indicator catalogue the products share.
+
 **wickra-zk** runs a deterministic [Wickra](https://github.com/wickra-lib/wickra)
 backtest as a guest program inside the [risc0](https://risczero.com) zkVM and
 produces a succinct **zero-knowledge proof** over it. Anyone holding the proof

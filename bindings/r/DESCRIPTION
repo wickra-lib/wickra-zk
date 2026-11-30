@@ -12,7 +12,7 @@ Description: R bindings for wickra-zk over its C ABI hub. Prove that a
     binding drives, so a verdict reached here is the verdict reached anywhere.
     Proving runs a zkVM and takes seconds to minutes; verification is fast.
 License: MIT + file LICENSE | Apache License 2.0
-URL: https://github.com/wickra-lib/wickra-zk
+URL: https://zk.wickra.org, https://github.com/wickra-lib/wickra-zk
 BugReports: https://github.com/wickra-lib/wickra-zk/issues
 Encoding: UTF-8
 NeedsCompilation: yes

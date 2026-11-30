@@ -25,7 +25,7 @@
     <Authors>kingchenc</Authors>
     <Description>The native wickra-zk prover library for $(NativeRid). A dependency of Wickra.Zk; not meant to be referenced directly.</Description>
     <PackageLicenseExpression>MIT OR Apache-2.0</PackageLicenseExpression>
-    <PackageProjectUrl>https://github.com/wickra-lib/wickra-zk</PackageProjectUrl>
+    <PackageProjectUrl>https://zk.wickra.org</PackageProjectUrl>
     <RepositoryUrl>https://github.com/wickra-lib/wickra-zk</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageTags>trading;backtest;proof;native;runtime</PackageTags>

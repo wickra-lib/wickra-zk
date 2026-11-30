@@ -22,7 +22,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/wickra-lib/wickra-zk"
+Homepage = "https://zk.wickra.org"
 Repository = "https://github.com/wickra-lib/wickra-zk"
 
 [tool.maturin]
