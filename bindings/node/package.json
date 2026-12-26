@@ -5,6 +5,7 @@
   "main": "index.js",
   "types": "index.d.ts",
   "license": "MIT OR Apache-2.0",
+  "homepage": "https://zk.wickra.org",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/wickra-lib/wickra-zk.git"
