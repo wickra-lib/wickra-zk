@@ -15,7 +15,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   now read from `bindings/java/pom.xml` directly.
 - **The READMEs say where the packages run.** Several promised Windows binaries;
   RISC Zero's prover has no Windows host, and every native package is for Linux and
-  macOS. Node.js 22 is required, not 20, and the benchmark section has figures.
+  macOS. Node.js 22 is required, not 20, and the benchmark section has figures. The
+  C# README names the four runtime packages that carry the prover.
 - **Dependency updates from Dependabot (#121-#124):** `@napi-rs/cli` 3.11.1 and
   `es-toolkit` 1.54.0 in the Node.js lock file, `Microsoft.NET.Test.Sdk` 18.12.0
   and thirteen GitHub Actions.

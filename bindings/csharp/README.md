@@ -25,6 +25,18 @@ dotnet add package Wickra.Zk     # .NET 8; linux-x64, linux-arm64, osx-x64, osx-
 There is no Windows runtime in the package, because RISC Zero has no Windows host.
 The project restores on Windows, but `new Prover()` needs WSL or a Linux container.
 
+### What travels with the package
+
+`Wickra.Zk` itself is the managed assembly alone. The prover is about 90 MB per
+platform, and NuGet.org takes no package above 250 MB, so each platform has one of its
+own: `Wickra.Zk.runtime.linux-x64`, `.linux-arm64`, `.osx-x64` and `.osx-arm64`.
+`Wickra.Zk` depends on all four in the same version. You reference only it; a restore
+fetches all four, and .NET loads the one for the machine it runs on. To ship just one,
+publish for it: `dotnet publish -r linux-x64`.
+
+The license stands in the package as the expression `MIT OR Apache-2.0`; both texts are
+in the [repository](https://github.com/wickra-lib/wickra-zk).
+
 ### Building from this repository (contributors)
 
 ```sh
