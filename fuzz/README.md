@@ -1,17 +1,16 @@
 # Fuzzing Wickra ZK
 
-[`cargo-fuzz`](https://rust-fuzz.github.io/book/cargo-fuzz.html) harnesses for the parsing and stateful entry points of Wickra ZK. Fuzzing requires a nightly Rust toolchain; CI runs every target for 30 seconds on the family's pinned `nightly-2026-07-01`.
+A verifier opens files from people it has no reason to trust. Both
+[cargo-fuzz](https://rust-fuzz.github.io/book/cargo-fuzz.html) targets go for the
+parsers that see such a file first; the proof system behind them is RISC Zero's to
+fuzz.
 
 ## Setup
 
 ```bash
 cargo install cargo-fuzz
-rustup toolchain install nightly-2026-07-01
+rustup toolchain install nightly-2026-07-01   # pinned in ci.yml too
 ```
-
-The date is the family's fuzz nightly, pinned in `ci.yml`: a rolling `nightly`
-regressed with a codegen ICE unrelated to this code, so every repository moves
-the date together, on purpose.
 
 ## Targets
 
@@ -26,14 +25,10 @@ the date together, on purpose.
 # From the repository root:
 cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu zkspec_parse
 cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu journal_parse
+
+# 30 seconds and out, the CI job's form:
+cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu journal_parse -- -max_total_time=30
 ```
 
-Each run continues until a crash is found or it is interrupted. A short
-time-boxed smoke run is what CI does:
-
-```bash
-cargo +nightly-2026-07-01 fuzz run --target x86_64-unknown-linux-gnu zkspec_parse -- -max_total_time=30
-```
-
-The expectation for every target is that it never panics: malformed or
-adversarial input must surface as an `Err` or an in-band error, never a crash.
+A file that is no proof has to come back as an `Err`. That it parses says nothing
+yet: whether the receipt holds is decided by `verify`, which has its own tests.

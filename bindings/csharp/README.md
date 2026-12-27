@@ -13,35 +13,29 @@
 
 **Wickra ZK — for C#. `dotnet add package Wickra.Zk` — prebuilt native library, no system dependencies.**
 
-The wickra-zk core for .NET, over the C ABI via P/Invoke. The native library ships
-inside the NuGet package for every supported runtime identifier, so there is
-nothing to install alongside it.
+Prove from .NET that a strategy earned what you say it earned, and hand over the
+proof instead of the strategy. `Prover.Command` also verifies proofs you are given.
 
 ## Install
 
 ```bash
-dotnet add package Wickra.Zk
+dotnet add package Wickra.Zk     # .NET 8; linux-x64, linux-arm64, osx-x64, osx-arm64
 ```
 
-The native library ships prebuilt per platform under `runtimes/<rid>/native/`,
-selected automatically. There is nothing to compile. Targets .NET 8 and later.
+There is no Windows runtime in the package, because RISC Zero has no Windows host.
+The project restores on Windows, but `new Prover()` needs WSL or a Linux container.
 
 ### Building from this repository (contributors)
 
-Requires the .NET SDK and a Rust toolchain:
-
 ```sh
-cargo build -p wickra-zk-c --release
-dotnet test bindings/csharp
+cargo build -p wickra-zk-c --release              # the tests load it from target/release
+RISC0_DEV_MODE=1 dotnet test bindings/csharp
 ```
-
-The test project resolves the freshly built native library from `target/release`.
 
 ## Quick start
 
-The binding is a thin, faithful surface over the same command boundary every
-other binding drives, so a request built here produces the same canonical bytes
-it would in Rust, Python or Go.
+Ask for the pinned guest first: its `guest_id` is what a verifier of your proof
+has to have pinned as well.
 
 ```csharp
 using Wickra.Zk;
@@ -51,37 +45,21 @@ string response = handle.Command("""{"cmd":"version"}""");
 Console.WriteLine(response);
 ```
 
-`Prover` owns a native handle and implements `IDisposable`; the `using` above is
-what releases it. Dropping the reference without disposing leaks the handle
-until the finalizer runs.
-
-### What travels with the package
-
-The managed assembly, the native C ABI library for each supported runtime
-identifier, and both licence texts. The package declares `MIT OR Apache-2.0`
-and carries `LICENSE-MIT` and `LICENSE-APACHE` to match.
+A `prove` command blocks the calling thread until the proof is done. In an ASP.NET
+service put it on a queue; `verify` is quick enough for a request handler. One
+`Prover` can serve both, and `using` frees it.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of `[LibraryImport]` P/Invoke over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
+`verify` takes about 19 ms whatever the strategy; `prove` took 1 057 seconds for 48
+bars on four virtual CPUs. More cores shorten the second, not the first. See
 [BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-zk>
-- **Docs** (guides, spec reference, cookbook): <https://zk.wickra.org>
 - **C# API page:** <https://zk.wickra.org/api/csharp>
-- **Runnable example:** [`examples/csharp/`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/csharp)
-
-Wickra ZK ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Example:** [`examples/csharp/Prove/Program.cs`](https://github.com/wickra-lib/wickra-zk/blob/main/examples/csharp/Prove/Program.cs) proves and verifies `momentum.json`
+- **Development and production proofs:** [PROVING.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/PROVING.md)
 
 ## Security
 

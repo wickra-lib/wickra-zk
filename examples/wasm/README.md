@@ -1,14 +1,11 @@
 # Wickra ZK WASM examples
 
-Browser demos for the [Wickra ZK WASM binding](../../bindings/wasm): an HTML page whose module script
-loads the package the same way (`init()`, then construct), builds the same
-object every other binding builds and prints the same output into the page, so
-the pattern transfers one-to-one to your own page.
+`verify.html` is what a proof's recipient needs: it fetches a real receipt from this
+repository's golden files, checks it in the browser with the
+[verifying build](../../bindings/wasm), and shows the journal decoded from it.
+Strategy and candles never reach the page.
 
 ## Build
-
-The WASM module ships as a `wasm-pack` `--target web` bundle. Build it once from
-the repository root:
 
 ```bash
 wasm-pack build bindings/wasm --target web
@@ -16,28 +13,22 @@ wasm-pack build bindings/wasm --target web
 
 ## Serve
 
-ES modules and `fetch()` both need a real HTTP origin, not `file://`. Any static
-server from the repository root works:
+The page fetches the receipt from `golden/`, so serve the repository root:
 
 ```bash
-# Python:
 python -m http.server 8000
-
-# Or Node:
-npx http-server -p 8000
+# http://localhost:8000/examples/wasm/verify.html
 ```
-
-Then open the demo at `http://localhost:8000/examples/wasm/<file>`. CI cannot open
-a browser; it extracts the `<script type="module">` and parses it with
-`node --check`, so a broken edit fails there rather than in a reader's tab.
 
 ## Demos
 
 | Demo | What it shows |
 |------|---------------|
-| `verify.html` | A runnable example against this binding. |
+| `verify.html` | A production receipt being accepted. Change one byte of the file and it is refused. |
+
+CI parses the page's script and tests the calls behind it under Node.
 
 ## See also
 
-- [`bindings/wasm/README.md`](../../bindings/wasm/README.md) — install, quick start and the API of the package.
-- [`examples/README.md`](../README.md) — the same example in every other language.
+- [`bindings/wasm/README.md`](../../bindings/wasm/README.md) — `verify`, `commit`, and why `prove` is missing.
+- [`docs/ZK.md`](../../docs/ZK.md) — what an accepted receipt does and does not prove.

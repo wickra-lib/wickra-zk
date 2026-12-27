@@ -20,15 +20,12 @@ native CLI.
 ## Install
 
 ```bash
-npm install wickra-zk
+npm install wickra-zk     # Node.js 22+; linux-x64, linux-arm64, darwin-x64, darwin-arm64
 ```
 
-The native addon ships as a prebuilt binary per platform (Linux, macOS,
-Windows — x64 and arm64), selected automatically through optional
-dependencies. There is nothing to compile.
-
-The native module ships per platform as an optional dependency; npm picks the
-one matching the machine.
+On Windows npm installs the package without an addon and `require` fails; use WSL.
+To verify only, on any system, take
+[`wickra-zk-wasm`](https://github.com/wickra-lib/wickra-zk/tree/main/bindings/wasm).
 
 ## Quick start
 
@@ -54,25 +51,16 @@ A malformed envelope or a failed proof throws, carrying the host's message.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of napi-rs, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
+Verifying takes some 19 ms and may stay on the event loop. Proving is five orders of
+magnitude away from that, 17.6 minutes for 48 bars on a four-core CI runner; the
+bench and the hardware are described in
 [BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-zk>
-- **Docs** (guides, spec reference, cookbook): <https://zk.wickra.org>
-- **Node.js API page:** <https://zk.wickra.org/api/node>
-- **Runnable example:** [`examples/node/`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/node)
-
-Wickra ZK ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **API page:** <https://zk.wickra.org/api/node>
+- **Example:** [`examples/node/prove.js`](https://github.com/wickra-lib/wickra-zk/blob/main/examples/node/prove.js)
+- **Never accept a development proof:** [PROVING.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/PROVING.md)
 
 ## Security
 

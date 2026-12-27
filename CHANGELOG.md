@@ -13,6 +13,19 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   which first downloads maven-help-plugin from Central; under Central's
   throttling (429) that download failed a release's Maven job. The version is
   now read from `bindings/java/pom.xml` directly.
+- **The READMEs say where the packages run.** Several promised Windows binaries;
+  RISC Zero's prover has no Windows host, and every native package is for Linux and
+  macOS. Node.js 22 is required, not 20, and the benchmark section has figures.
+- **Dependency updates from Dependabot (#121-#124):** `@napi-rs/cli` 3.11.1 and
+  `es-toolkit` 1.54.0 in the Node.js lock file, `Microsoft.NET.Test.Sdk` 18.12.0
+  and thirteen GitHub Actions.
+
+### Security
+
+- **`Cargo.lock` takes `serde_json` 1.0.157, `serde` 1.0.230 and
+  `pin-project-lite` 0.2.19:** `cargo deny check` failed on the advisories of
+  `serde_json` 1.0.154 (RUSTSEC-2026-0649, -0650, -0659) and on the yanked
+  `serde` 1.0.229. The guest's own lock file is unchanged, and so is its image id.
 
 ## [0.2.3] - 2026-11-27
 

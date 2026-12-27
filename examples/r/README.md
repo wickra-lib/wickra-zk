@@ -1,22 +1,24 @@
 # Wickra ZK examples — R
 
-Runnable R examples for the [Wickra ZK R binding](../../bindings/r). The package compiles a thin
-`.Call` glue layer against the C ABI library, so build the library and install
-the package first (the CI examples job does exactly this):
+`prove.R` finds `specs/momentum.json` and `data/BTCUSDT.csv` relative to itself,
+proves the pair and verifies the proof. With the package from r-universe you can
+start it right away; with this checkout's [binding](../../bindings/r), after:
 
 ```bash
 cargo build -p wickra-zk-c --release
+export WKZK_INC="$PWD/bindings/c/include" WKZK_LIB="$PWD/target/release"
+export LD_LIBRARY_PATH="$WKZK_LIB:$LD_LIBRARY_PATH"
 R CMD INSTALL bindings/r
 ```
 
 ## Run
 
 ```bash
-Rscript examples/r/prove.R
+RISC0_DEV_MODE=1 Rscript examples/r/prove.R
 ```
 
 ## The examples
 
 | Example | What it does |
 |---------|--------------|
-| `prove.R` | Prove a backtest in zero knowledge from R, then verify the proof. |
+| `prove.R` | The dev-mode run ends in seconds with `verify: valid`. Its receipt convinces nobody else; for that, drop the variable. |

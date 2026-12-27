@@ -25,18 +25,7 @@
 
 **Prove a backtest in zero knowledge. The deterministic Wickra engine runs inside a RISC Zero zkVM guest, and the receipt proves the report's hash and headline metrics without revealing the candles or the strategy.**
 
-> **▶ Live demos:** the backtester compiled to WebAssembly, an equity curve building bar by bar — **[backtest-live.wickra.org](https://backtest-live.wickra.org)**;
-> one StrategySpec side by side in Python, Rust, JS and Go — **[playground.wickra.org](https://playground.wickra.org)**;
-> all 515 indicators of the core over a real Binance feed — **[live.wickra.org](https://live.wickra.org)**. Zero backend, all of them.
-
-**Part of the [Wickra ecosystem](#ecosystem):** the same
-data-driven core also powers
-[wickra-backtest](https://github.com/wickra-lib/wickra-backtest),
-[wickra-proof](https://github.com/wickra-lib/wickra-proof),
-[wickra-verify](https://github.com/wickra-lib/wickra-verify) and 20 more — see
-[the full list](https://github.com/wickra-lib).
-
-**Site:** [zk.wickra.org](https://zk.wickra.org) — install per language, API pages, benchmarks · **Core docs:** [docs.wickra.org](https://docs.wickra.org) — the indicator catalogue the products share.
+Quickstarts for each language are on **[zk.wickra.org](https://zk.wickra.org)**; the indicators a private strategy may be built from are public, on [docs.wickra.org](https://docs.wickra.org/Indicators-Overview).
 
 **wickra-zk** runs a deterministic [Wickra](https://github.com/wickra-lib/wickra)
 backtest as a guest program inside the [risc0](https://risczero.com) zkVM and
@@ -70,7 +59,8 @@ R prove and verify natively, and a WebAssembly build verifies in the browser.
 
 ## Status
 
-**0.2.3 — the current release.** Early development (0.1.0); See
+**0.2.3 — the current release.** Proving works on Linux and macOS, verifying also
+in the browser. Wrapping a receipt for an on-chain verifier is still ahead; see
 [ROADMAP.md](ROADMAP.md).
 
 ## Documentation
@@ -192,16 +182,23 @@ Run the suites with the commands in
 - On macOS, Xcode's Metal toolchain: risc0 compiles its Metal kernels whenever
   the prover is built there. `xcodebuild -downloadComponent MetalToolchain`
   once; the crate reports `cannot execute tool 'metal'` until then.
-- Per binding: Python 3.9+, Node.js 20+, a C toolchain and CMake, .NET 8 SDK,
+- Per binding: Python 3.9+, Node.js 22+, a C toolchain and CMake, .NET 8 SDK,
   JDK 22+, Go 1.23+, R 4.1+ -- the floors the manifests declare.
 - See [CONTRIBUTING.md](CONTRIBUTING.md) for the full verify workflow.
 
 ## Benchmarks
 
-`crates/wickra-zk-bench` measures the proving path with criterion, and CodSpeed
-reports instruction counts on every pull request. Absolute proving times depend
-on the machine and on whether the receipt is real or dev-mode; the numbers worth
-watching are relative, which is what CodSpeed reports.
+An SMA cross over 48 bars on a hosted runner (4 vCPU, no GPU), median of the nightly
+bench:
+
+| Step | Time |
+|------|-----:|
+| run the backtest in the guest, no proof | 237 ms |
+| prove it | 17 min 37 s |
+| verify the proof | 19 ms |
+
+[BENCHMARKS.md](BENCHMARKS.md) says how each step grows. The short form, execution
+only:
 
 ```bash
 cargo bench -p wickra-zk-bench
@@ -209,27 +206,18 @@ cargo bench -p wickra-zk-bench
 
 ## Ecosystem
 
-Part of the [Wickra](https://github.com/wickra-lib/wickra) family — each one a
-data-driven core with a CLI and the same binding surface:
+Three Wickra repositories answer the question "is this backtest true", and which one
+you need depends on what you are willing to show:
 
-- [**wickra**](https://github.com/wickra-lib/wickra) — main library (Rust core + Python / Node.js / WASM bindings + a C ABI for C / C++ / C# / Go / Java / R)
-- [**wickra-playground**](https://github.com/wickra-lib/wickra-playground) — a polyglot strategy playground: one StrategySpec live side by side in Python, Rust, JS and Go, entirely in the browser
-- [**wickra-exchange**](https://github.com/wickra-lib/wickra-exchange) — unified market-data + execution across ten crypto exchanges
-- [**wickra-backtest**](https://github.com/wickra-lib/wickra-backtest) — event-driven backtester over the Wickra core
-- [**wickra-terminal**](https://github.com/wickra-lib/wickra-terminal) — the trading terminal: a TUI and a browser renderer over the stack
-- [**wickra-screener**](https://github.com/wickra-lib/wickra-screener) — parallel multi-symbol screening over 495 streaming indicators
-- [**wickra-radar**](https://github.com/wickra-lib/wickra-radar) — perp-universe alert radar: OI delta, funding flip, book imbalance, liquidation clusters, OI/price divergence
-- [**wickra-copilot**](https://github.com/wickra-lib/wickra-copilot) — local market copilot grounded in real order-book, liquidation and funding microstructure
-- [**wickra-shazam**](https://github.com/wickra-lib/wickra-shazam) — match an asset's current microstructure fingerprint against its entire history
-- [**wickra-benchmark**](https://github.com/wickra-lib/wickra-benchmark) — reproducible, golden-verified benchmark suite — recompute any (strategy, dataset, report) in ten languages and confirm it byte-for-byte
-- [**wickra-strategy-ci**](https://github.com/wickra-lib/wickra-strategy-ci) — Jest for trading strategies: golden-pin the report, catch regressions in CI, property-test against fuzzed data
-- [**wickra-verify**](https://github.com/wickra-lib/wickra-verify) — confirm or refute a claimed backtest report against its strategy and data, in ten languages
-- [**wickra-proof**](https://github.com/wickra-lib/wickra-proof) — Proof-of-Backtest: deterministic (spec, data) → report + blake3 hash, recomputable byte-for-byte in ten languages
-- [**wickra-zk**](https://github.com/wickra-lib/wickra-zk) — this repository: prove a backtest zero-knowledge, verifiable anywhere without the data or the strategy
-- [**wickra-impact**](https://github.com/wickra-lib/wickra-impact) — the backtester that knows you would have moved the market: agent-based fills on the real historical L2 order book
-- [**wickra-darwin**](https://github.com/wickra-lib/wickra-darwin) — evolutionary strategy search at millions of backtests per second, mutating and crossing JSON specs across the 495-indicator space
-- [**wickra-gym**](https://github.com/wickra-lib/wickra-gym) — a Gymnasium-compatible, microstructure-aware backtest environment with O(1) steps for deterministic RL rollouts
-- [**wickra-feature-store**](https://github.com/wickra-lib/wickra-feature-store) — OHLCV and microstructure streams into ML-ready feature matrices over 495 O(1) streaming indicators
+| You show | Use |
+|----------|-----|
+| strategy, data and report | [**wickra-verify**](https://github.com/wickra-lib/wickra-verify): the other side recomputes it |
+| strategy, data and a hash | [**wickra-proof**](https://github.com/wickra-lib/wickra-proof): the same, against a blake3 hash you published earlier |
+| neither strategy nor data | wickra-zk, this repository |
+
+The guest is built from [**wickra-backtest**](https://github.com/wickra-lib/wickra-backtest),
+which computes the report, and wickra-proof, which puts it into canonical form and
+hashes it. More of the family: [github.com/wickra-lib](https://github.com/wickra-lib).
 
 ## Contributing
 

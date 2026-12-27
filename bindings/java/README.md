@@ -20,11 +20,10 @@ the response JSON — the same protocol as every other binding.
 
 ## Requirements
 
-- Java 22+ (the Foreign Function & Memory API is stable since 22).
-- Run with `--enable-native-access=ALL-UNNAMED`.
-- The native library (`wickra_zk`) must be resolvable — either on the library
-  path or via the `native.lib.dir` system property pointing at the directory that
-  holds `libwickra_zk.{so,dylib}` (Linux and macOS; risc0 has no Windows host).
+- Java 22+ on Linux or macOS, with `--enable-native-access=ALL-UNNAMED`. The jar has
+  no Windows prover: RISC Zero cannot run there.
+- Enough patience or cores for real proofs; `RISC0_DEV_MODE=1` in the environment
+  of the JVM replaces them by quick placeholders for tests.
 
 ## Install
 
@@ -43,9 +42,6 @@ Gradle:
 ```kotlin
 implementation("org.wickra:wickra-zk:0.2.3")
 ```
-
-The native library ships prebuilt per platform inside the jar and is
-extracted automatically on first use. There is nothing to compile.
 
 ### Building from this repository (contributors)
 
@@ -71,50 +67,28 @@ System.out.println(Prover.version());
 
 ### API
 
-| Member | Description |
-|--------|-------------|
-| `new Prover()` | Create a stateless prover. |
-| `String command(String cmdJson)` | Apply a command JSON, return the response JSON. |
-| `static String version()` | The library version. |
-| `close()` | Free the native handle (via `AutoCloseable`). |
+`Prover` has `command(String)`, a static `version()` and `close()`. It is stateless,
+so one instance may prove today and verify somebody else's proof tomorrow.
 
 ### Commands
 
-| Command | Payload | Response |
-|---------|---------|----------|
-| `prove` | `{spec: {strategy, dataset_commitment?}, candles}` | `{receipt, journal, version}` |
-| `commit` | `{candles}` | `{dataset_commitment}` |
-| `verify` | `{proof}` | `{report_hash, dataset_commitment, guest_id, sharpe, pnl, n_trades}` |
-| `version` | — | `{version, guest_id}` |
-
-The envelope is documented once, in
+The JSON of `prove`, `verify`, `commit` and `version` is specified in
 [docs/ZK.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/ZK.md#the-command-envelope).
-`dataset_commitment` may be omitted from a `prove` spec; the host computes it
-from the candles. Proving runs a zkVM: seconds to minutes.
-
-Domain errors are reported in-band as `{"ok":false,"error":"…"}`.
+Whoever verifies should compare `dataset_commitment` with a `commit` over their own
+candles: only that ties the proof to the data. A proof that does not hold comes
+back as `{"ok":false,"error":"…"}`, without a Java exception.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of the Java Foreign Function & Memory API over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md).
+Neither the JVM nor the call into it shows in these figures: 1 056.6 s to prove 48
+bars, 19.09 ms to verify, measured nightly with the Rust host
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-zk>
-- **Docs** (guides, spec reference, cookbook): <https://zk.wickra.org>
 - **Java API page:** <https://zk.wickra.org/api/java>
-- **Runnable example:** [`examples/java/`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/java)
-
-Wickra ZK ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Example:** [`examples/java/Prove.java`](https://github.com/wickra-lib/wickra-zk/blob/main/examples/java/Prove.java)
+- **Why the proved report is the native one:** [DETERMINISM.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/DETERMINISM.md)
 
 ## Security
 

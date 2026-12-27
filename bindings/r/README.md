@@ -26,20 +26,14 @@ From r-universe:
 install.packages("wickrazk", repos = "https://wickra-lib.r-universe.dev")
 ```
 
-The package's `configure` downloads the prebuilt C ABI library for this exact
-version from the GitHub release and bundles it, so an ordinary install needs
-nothing but a C toolchain (Rtools on Windows) for the thin `.Call` glue layer. To
-build against a local checkout instead, point it at the header and library with
-the environment variables below.
+On Linux and macOS this compiles a little C and fetches the prover from the
+release. There is no prover for Windows; use R inside WSL.
 
 In the browser (webR, r-universe's WebAssembly build) the package **verifies**: `configure`
 builds the C ABI from source without the prover, so `verify` and `commit` work and a `prove`
 command answers that this build verifies only. Proving runs the zkVM and needs a native host.
 
 ### Building from this repository (contributors)
-
-The package links the `wickra_zk` C ABI, located out-of-tree via two
-environment variables:
 
 ```bash
 cargo build -p wickra-zk-c --release
@@ -51,7 +45,7 @@ R CMD INSTALL bindings/r
 Rscript bindings/r/tests/run_tests.R
 ```
 
-On Windows put `wickra_zk.dll` on `PATH`; on macOS use `DYLD_LIBRARY_PATH`.
+On macOS the variable is `DYLD_LIBRARY_PATH`.
 
 ## Quick start
 
@@ -70,41 +64,23 @@ cat(wkzk_version(), "\n")
 
 ### Commands
 
-| Command | Payload | Response |
-|---------|---------|----------|
-| `prove` | `{spec: {strategy, dataset_commitment?}, candles}` | `{receipt, journal, version}` |
-| `commit` | `{candles}` | `{dataset_commitment}` |
-| `verify` | `{proof}` | `{report_hash, dataset_commitment, guest_id, sharpe, pnl, n_trades}` |
-| `version` | — | `{version, guest_id}` |
-
-The envelope is documented once, in
-[docs/ZK.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/ZK.md#the-command-envelope).
-`dataset_commitment` may be omitted from a `prove` spec; the host computes it
-from the candles. Proving runs a zkVM: seconds to minutes.
-
-Domain errors are reported in-band as `{"ok":false,"error":"…"}`.
+[docs/ZK.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/ZK.md#the-command-envelope)
+specifies the four commands. In webR only `verify`, `commit` and `version` work. An
+answer with `"ok": false` carries its reason in `error`; R itself signals nothing.
+Write the string `prove` returns to a file and that file is the proof.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of R's native `.Call` interface over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
+A dev-mode `prove`, which runs the backtest in the guest and proves nothing, takes a
+quarter of a second for 48 bars. The real one took over a quarter of an hour on a
+CI runner, and R cannot be interrupted meanwhile. Numbers:
 [BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-zk>
-- **Docs** (guides, spec reference, cookbook): <https://zk.wickra.org>
 - **R API page:** <https://zk.wickra.org/api/r>
-- **Runnable example:** [`examples/r/`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/r)
-
-Wickra ZK ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Example:** [`examples/r/prove.R`](https://github.com/wickra-lib/wickra-zk/blob/main/examples/r/prove.R)
+- **Reading a journal:** [ZK.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/ZK.md)
 
 ## Security
 
