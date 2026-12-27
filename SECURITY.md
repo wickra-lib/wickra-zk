@@ -14,7 +14,7 @@ Please report security issues privately through GitHub's
 [private vulnerability reporting](https://github.com/wickra-lib/wickra-zk/security/advisories/new).
 Do not open a public issue for a suspected vulnerability.
 
-We aim to acknowledge a report within 72 hours and to provide a remediation
+We acknowledge a report within 5 working days and aim to provide a remediation
 timeline after triage.
 
 ## Where the `GUEST_ID` you pin should come from
