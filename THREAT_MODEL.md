@@ -20,6 +20,14 @@ honest. This document states what that guarantee covers and what it does not.
   any honest run, or that come from a different (doctored) program.
 - **Verifier** — a server, an auditor, or an on-chain contract checking a receipt.
 
+## Trust boundaries
+
+- **At the prover** the candles and the strategy spec come in. They are private, not
+  verified: the proof is about what was computed over them.
+- **At the verifier** the receipt comes in, and it is untrusted until it checks out
+  against a `GUEST_ID` the verifier already has. Trusted are that id and the RISC Zero
+  verifier, not the prover and not the machine the proof was made on.
+
 ## Threats and mitigations
 
 | Threat | Mitigation |
