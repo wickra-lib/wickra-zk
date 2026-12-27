@@ -26,6 +26,9 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   `pin-project-lite` 0.2.19:** `cargo deny check` failed on the advisories of
   `serde_json` 1.0.154 (RUSTSEC-2026-0649, -0650, -0659) and on the yanked
   `serde` 1.0.229. The guest's own lock file is unchanged, and so is its image id.
+- **`ark-crypto-primitives` 0.5.1 in `Cargo.lock` (RUSTSEC-2026-0664).** 0.5.0
+  accepted a Merkle multi-proof in which only the first opening was valid. It
+  reaches this repository through risc0's Groth16 path.
 
 ## [0.2.3] - 2026-11-27
 
