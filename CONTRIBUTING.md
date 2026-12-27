@@ -80,6 +80,8 @@ float rounding as `wickra-proof`.
 
 - Sign your commits (`git commit -S`) and sign off under the [DCO](DCO)
   (`Signed-off-by:` — `git commit -s`).
+- A new function brings tests of its own in the same pull request, and a bug fix the
+  test that failed before it.
 - One logical change per commit; open a pull request against `main` and wait for
   CI to pass before it is merged.
 - Add a `## [Unreleased]` entry to [CHANGELOG.md](CHANGELOG.md).
