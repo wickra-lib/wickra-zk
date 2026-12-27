@@ -161,7 +161,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest] # risc0 has no Windows target
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest"]') }} # risc0 has no Windows target
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60 # a cold release build of the prover takes ~30 min on a 4-core runner
     env:
@@ -644,7 +644,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest] # risc0 has no Windows host
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest"]') }} # risc0 has no Windows host
         python-version: ["3.9", "3.11", "3.12", "3.13"]
         # GitHub builds no Python 3.9 for Ubuntu 26.04, the image ubuntu-latest
         # moves to from 2026-10-19 (3.9 is end-of-life), so the floor's Linux
@@ -713,7 +713,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest] # risc0 has no Windows host
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest"]') }} # risc0 has no Windows host
         node-version: ["22", "24"]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90 # a cold release build of the prover takes ~30 min on a 4-core runner
@@ -820,7 +820,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest] # risc0 has no Windows host
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest"]') }} # risc0 has no Windows host
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90 # a cold release build of the prover takes ~30 min on a 4-core runner
     # The binding tests drive the command envelope, not the proof system: a
@@ -888,7 +888,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest] # risc0 has no Windows host
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest"]') }} # risc0 has no Windows host
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90 # a cold release build of the prover takes ~30 min on a 4-core runner
     # The binding tests drive the command envelope, not the proof system: a
@@ -923,7 +923,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest] # risc0 has no Windows host
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest"]') }} # risc0 has no Windows host
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90 # a cold release build of the prover takes ~30 min on a 4-core runner
     # The binding tests drive the command envelope, not the proof system: a
@@ -992,7 +992,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest] # risc0 has no Windows host
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest"]') }} # risc0 has no Windows host
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60 # a cold release build of the prover takes ~30 min on a 4-core runner
     # The binding tests drive the command envelope, not the proof system: a
@@ -1045,7 +1045,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest] # risc0 has no Windows host
+        os: ${{ fromJSON(github.event_name == 'pull_request' && '["ubuntu-latest"]' || '["ubuntu-latest","macos-latest"]') }} # risc0 has no Windows host
     runs-on: ${{ matrix.os }}
     timeout-minutes: 90 # a cold release build of the prover takes ~30 min on a 4-core runner
     env:
