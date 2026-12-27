@@ -1790,7 +1790,7 @@ checksum = "3cbff8e9a1d8a87ce3206db66056181f70b833645219c7cc2a77abb00a083663"
 
 [[package]]
 name = "wickra-zk-host"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "risc0-zkvm",
  "serde",
@@ -1803,11 +1803,11 @@ dependencies = [
 
 [[package]]
 name = "wickra-zk-methods"
-version = "0.2.3"
+version = "0.2.4"
 
 [[package]]
 name = "wickra-zk-wasm"
-version = "0.2.3"
+version = "0.2.4"
 dependencies = [
  "wasm-bindgen",
  "wickra-zk-host",

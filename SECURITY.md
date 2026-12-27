@@ -2,11 +2,11 @@
 
 ## Supported versions
 
-Security fixes are applied to the latest release, `0.2.3`.
+Security fixes are applied to the latest release, `0.2.4`.
 
 | Version | Supported |
 |---------|-----------|
-| `0.2.3` (latest) | ✅ |
+| `0.2.4` (latest) | ✅ |
 
 ## Reporting a vulnerability
 

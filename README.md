@@ -59,7 +59,7 @@ R prove and verify natively, and a WebAssembly build verifies in the browser.
 
 ## Status
 
-**0.2.3 — the current release.** Proving works on Linux and macOS, verifying also
+**0.2.4 — the current release.** Proving works on Linux and macOS, verifying also
 in the browser. Wrapping a receipt for an on-chain verifier is still ahead; see
 [ROADMAP.md](ROADMAP.md).
 
