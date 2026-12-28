@@ -1,25 +1,32 @@
 # Wickra ZK examples
 
 One runnable example per language, all proving the same inputs: the strategy
-in `specs/momentum.json` over the candles in `data/BTCUSDT.csv`. Every one
-prints the same four lines before the journal:
+in `specs/momentum.json` over the candles in `data/BTCUSDT.csv`.
 
 ## What every example prints
 
-One runnable example per language, all proving the same inputs: the strategy
-in `specs/momentum.json` over the candles in `data/BTCUSDT.csv`. Every one
-prints the same four lines before the journal:
+These four lines, then the journal. The hash is the same in every language, and CI
+compares it:
 
 ```text
-wickra-zk 0.2.3
+wickra-zk 0.2.4
 guest_id: <the image id the host pins -- see the release notes>
 report_hash: 1ec948078c8a02f92a0e7d28f9845a84f89aa1e1d0f87449c01389dd16dd6a53
 verify: valid
 ```
 
-## Rust — `examples/rust/`
+## Run (dev-mode)
 
-As the CI examples job runs it, from the repository root:
+Dev-mode produces a fast, **unsound** receipt -- right for a demo, never for a
+real attestation. Without `RISC0_DEV_MODE=1` every example runs the real
+prover, in-process, and takes minutes. All commands are for the repository root,
+on Linux or macOS:
+
+```bash
+export RISC0_DEV_MODE=1
+```
+
+## Rust — `examples/rust/`
 
 ```bash
 cargo run -q --manifest-path examples/rust/Cargo.toml
@@ -27,152 +34,9 @@ cargo run -q --manifest-path examples/rust/Cargo.toml
 
 | Example | What it does |
 | --- | --- |
-| `src/main.rs` | Prove a backtest in zero knowledge from Rust, then verify the proof. |
+| `src/main.rs` | In-process: build a `ZkSpec`, `prove`, `verify`, print the journal. |
 
 ## C / C++ — `examples/c/`
-
-Build the library first (`cargo build -p wickra-zk-c --release`), then build and run
-the examples via CMake, as the CI C ABI job does:
-
-```bash
-cmake -S examples/c -B examples/c/build
-cmake --build examples/c/build --config Release
-ctest --test-dir examples/c/build -C Release --output-on-failure
-```
-
-| Example | What it does |
-| --- | --- |
-| `prove.c` | A minimal C example: prove a (strategy, candles) pair through the wickra-zk |
-| `prove.cpp` | A minimal C++ example: prove a (strategy, candles) pair through the wickra-zk C ABI, print the public journal, then verify the proof and assert it holds. |
-
-## C# — `examples/csharp/`
-
-As the CI examples job runs it, from the repository root:
-
-```bash
-dotnet run --project examples/csharp/Prove
-```
-
-| Example | What it does |
-| --- | --- |
-| `Prove/Program.cs` | Prove a backtest in zero knowledge from .NET, then verify the proof. |
-
-## Go — `examples/go/`
-
-As the CI examples job runs it, from the repository root:
-
-```bash
-cd examples/go && go run .
-```
-
-| Example | What it does |
-| --- | --- |
-| `prove.go` | Prove a backtest in zero knowledge from Go, then verify the proof. |
-
-## R — `examples/r/`
-
-As the CI examples job runs it, from the repository root:
-
-```bash
-R CMD INSTALL bindings/r
-Rscript examples/r/prove.R
-```
-
-| Example | What it does |
-| --- | --- |
-| `prove.R` | Prove a backtest in zero knowledge from R, then verify the proof. |
-
-## Java — `examples/java/`
-
-As the CI examples job runs it, from the repository root:
-
-```bash
-mvn -f bindings/java/pom.xml -q package -DskipTests
-javac -cp bindings/java/target/classes examples/java/Prove.java -d examples/java/out
-java --enable-native-access=ALL-UNNAMED  -Dnative.lib.dir="$PWD/target/release"  -cp "bindings/java/target/classes:examples/java/out" Prove examples
-```
-
-| Example | What it does |
-| --- | --- |
-| `Prove.java` | Prove a backtest in zero knowledge from Java, then verify the proof. |
-
-## Python — `examples/python/`
-
-As the CI examples job runs it, from the repository root:
-
-```bash
-python -m pip install --require-hashes -r .github/requirements/ci-dev-py3.txt
-( cd bindings/python && maturin build --release --out dist )
-python -m pip install --no-index --find-links bindings/python/dist wickra-zk
-python examples/python/prove.py
-```
-
-| Example | What it does |
-| --- | --- |
-| `prove.py` | Prove a backtest in zero knowledge from Python, then verify the proof. |
-
-## Node.js — `examples/node/`
-
-As the CI examples job runs it, from the repository root:
-
-```bash
-( cd bindings/node && npm install --no-audit --no-fund && npx napi build --platform --release )
-( cd examples/node && npm install --no-audit --no-fund )
-node examples/node/prove.js
-```
-
-| Example | What it does |
-| --- | --- |
-| `prove.js` | Prove a backtest in zero knowledge from Node.js, then verify the proof. |
-
-## WASM — `examples/wasm/`
-
-Build the WASM package, serve the repository root, and open the page in a browser;
-the module script inside it is what runs (CI parses it with `node --check`):
-
-```bash
-wasm-pack build bindings/wasm --target web
-python -m http.server 8000     # then open http://localhost:8000/examples/wasm/
-```
-
-| Example | What it does |
-| --- | --- |
-| `verify.html` | A runnable example against this binding. |
-
-## Example datasets
-
-The examples read from [`examples/data/`](data/): `BTCUSDT.csv`, `ETHUSDT.csv`. The
-cross-language golden fixtures, which every binding is checked against byte for
-byte, live in [`../golden/`](../golden).
-
-## Layout
-
-| Path | Contents |
-|------|----------|
-| `rust/` | In-process: build a `ZkSpec`, `prove`, `verify`, print the journal. |
-| `python/`, `node/`, `go/`, `java/`, `csharp/`, `r/` | Through each binding's command envelope; the dataset commitment is left to the host. |
-| `c/` | The C and C++ examples and the C ABI golden test, built with CMake. |
-| `wasm/` | The verifying side in a browser: fetches a real golden receipt and decodes its journal -- see [`wasm/README.md`](wasm/README.md). |
-| `specs/` | Valid `StrategySpec`s (`momentum`, `mean_reversion`, `crossover`). |
-| `data/` | Deterministic OHLCV series (`BTCUSDT.csv`, `ETHUSDT.csv`), `ts,open,high,low,close,volume`. |
-
-## Run (dev-mode)
-
-Dev-mode produces a fast, **unsound** receipt -- right for a demo, never for a
-real attestation. Without `RISC0_DEV_MODE=1` every example runs the real
-prover, in-process, and takes minutes.
-
-```bash
-RISC0_DEV_MODE=1 cargo run --manifest-path examples/rust/Cargo.toml
-RISC0_DEV_MODE=1 python examples/python/prove.py          # pip install wickra-zk
-RISC0_DEV_MODE=1 node examples/node/prove.js              # cd examples/node && npm install
-RISC0_DEV_MODE=1 go run ./examples/go                     # cgo; the C ABI library on the loader path
-RISC0_DEV_MODE=1 dotnet run --project examples/csharp/Prove
-RISC0_DEV_MODE=1 Rscript examples/r/prove.R
-```
-
-Each file's header names what it needs built first (the C ABI library for
-Go, C#, Java and R; the Java classes for Java). The C examples:
 
 ```bash
 cargo build --release -p wickra-zk-c
@@ -180,6 +44,94 @@ cmake -S examples/c -B examples/c/build
 cmake --build examples/c/build --config Release
 ctest --test-dir examples/c/build -C Release --output-on-failure
 ```
+
+| Example | What it does |
+| --- | --- |
+| `prove.c` | Proves an EMA cross over twelve candles written into the source, then verifies it. |
+| `prove.cpp` | The same through the C++ wrapper. |
+
+## C# — `examples/csharp/`
+
+```bash
+cargo build --release -p wickra-zk-c
+dotnet run --project examples/csharp/Prove
+```
+
+| Example | What it does |
+| --- | --- |
+| `Prove/Program.cs` | One `Prover`, two commands, the journal as indented JSON. |
+
+## Go — `examples/go/`
+
+```bash
+cd examples/go && go run .      # the C ABI library in bindings/go/lib/, see its README
+```
+
+| Example | What it does |
+| --- | --- |
+| `prove.go` | Reads both files, leaves the dataset commitment to the host, proves and verifies. |
+
+## R — `examples/r/`
+
+```bash
+Rscript examples/r/prove.R      # with wickrazk installed
+```
+
+| Example | What it does |
+| --- | --- |
+| `prove.R` | The same in R, on the strings the package takes and returns. |
+
+## Java — `examples/java/`
+
+[`java/README.md`](java/README.md) has the three commands it takes.
+
+| Example | What it does |
+| --- | --- |
+| `Prove.java` | The same in Java, a single class without a build file. |
+
+## Python — `examples/python/`
+
+```bash
+pip install wickra-zk
+python examples/python/prove.py
+```
+
+| Example | What it does |
+| --- | --- |
+| `prove.py` | Loads spec and candles into dicts, proves, verifies, prints the journal. |
+
+## Node.js — `examples/node/`
+
+```bash
+( cd examples/node && npm install )
+node examples/node/prove.js
+```
+
+| Example | What it does |
+| --- | --- |
+| `prove.js` | Compares the journal `verify` decodes with the one that came with the proof. |
+
+## WASM — `examples/wasm/`
+
+A browser verifies, it does not prove; dev-mode plays no part here.
+
+```bash
+wasm-pack build bindings/wasm --target web
+python -m http.server 8000     # http://localhost:8000/examples/wasm/verify.html
+```
+
+| Example | What it does |
+| --- | --- |
+| `verify.html` | Fetches a real golden receipt and decodes its journal -- see [`wasm/README.md`](wasm/README.md). |
+
+## Example datasets
+
+| Path | Contents |
+|------|----------|
+| `specs/` | Valid `StrategySpec`s (`momentum`, `mean_reversion`, `crossover`). |
+| `data/` | Deterministic OHLCV series (`BTCUSDT.csv`, `ETHUSDT.csv`), `ts,open,high,low,close,volume`. |
+
+The proofs the tests check, one of them a real one, are in [`../golden/`](../golden).
 
 ## From the CLI
 

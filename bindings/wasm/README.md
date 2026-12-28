@@ -75,24 +75,15 @@ guest, or a dev-mode placeholder -- is an error, not a `false`.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of wasm-bindgen, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md).
+Natively a receipt is checked in 19 ms. The same code in WebAssembly has not been
+timed; it does no proving, which is the part that takes minutes
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-zk>
-- **Docs** (guides, spec reference, cookbook): <https://zk.wickra.org>
-- **Runnable example:** [`examples/wasm/`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/wasm)
-
-Wickra ZK ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **WebAssembly API page:** <https://zk.wickra.org/api/wasm>
+- **Page to copy from:** [`examples/wasm/verify.html`](https://github.com/wickra-lib/wickra-zk/blob/main/examples/wasm/verify.html)
+- **Where proofs come from:** the CLI and the native packages, see [PROVING.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/PROVING.md)
 
 ## Security
 

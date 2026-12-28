@@ -11,7 +11,7 @@
 
 ---
 
-**Wickra ZK — for Python. `pip install wickra-zk` — prebuilt wheels for Linux, macOS and Windows, nothing to compile.**
+**Wickra ZK — for Python. `pip install wickra-zk` — wheels for Linux and macOS with the prover inside.**
 
 Prove a backtest in zero knowledge from Python. The same command protocol
 crosses every binding, so this front-end proves against the exact same zkVM
@@ -23,8 +23,8 @@ guest as the native CLI.
 pip install wickra-zk
 ```
 
-Pre-built wheels ship for Linux, macOS and Windows — there is nothing to
-compile and no C library to track down.
+CPython 3.9 or newer on Linux (glibc 2.28 or musl) or macOS, x86-64 or arm64. RISC
+Zero has no Windows host, so there is no Windows wheel; `pip` inside WSL finds one.
 
 ## Quick start
 
@@ -54,24 +54,17 @@ expects an exception, and the surface check accounts for the difference.
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of PyO3, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md).
+48 bars of an SMA cross: 0.24 s in dev-mode, 17 min 37 s for a real receipt, 0.02 s
+to verify it, on four virtual CPUs without a GPU. Proving time grows with the bars
+and the indicators; verifying does not
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-zk>
-- **Docs** (guides, spec reference, cookbook): <https://zk.wickra.org>
-- **Runnable example:** [`examples/python/`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/python)
-
-Wickra ZK ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Python API page:** <https://zk.wickra.org/api/python>
+- **Example:** [`examples/python/prove.py`](https://github.com/wickra-lib/wickra-zk/blob/main/examples/python/prove.py)
+- **Memory and time of a proof:** [PROVING.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/PROVING.md)
+- **The strategy dict:** [STRATEGY_SPEC.md](https://github.com/wickra-lib/wickra-backtest/blob/main/docs/STRATEGY_SPEC.md) of wickra-backtest
 
 ## Security
 

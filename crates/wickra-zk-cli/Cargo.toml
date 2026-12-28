@@ -6,6 +6,8 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
+homepage.workspace = true
+readme.workspace = true
 authors.workspace = true
 
 # docs.rs builds with default features unless told otherwise, so anything behind
@@ -22,6 +24,6 @@ name = "wickra-zk"
 path = "src/main.rs"
 
 [dependencies]
-wickra-zk-host = { path = "../wickra-zk-host", version = "0.2.3" }
+wickra-zk-host = { path = "../wickra-zk-host", version = "0.2.4" }
 clap = { workspace = true }
 serde_json = { workspace = true }

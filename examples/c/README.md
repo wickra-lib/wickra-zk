@@ -1,9 +1,8 @@
 # Wickra ZK — C / C++ examples
 
-The Wickra ZK C ABI is a single shared/static library plus a generated header
-([`bindings/c/include/wickra_zk.h`](../../bindings/c/include/wickra_zk.h)). Any C-capable
-language links against the same artifact; these examples show the plain-C path
-and, through [`wickra_zk.hpp`](../../bindings/c/include/wickra_zk.hpp), the C++ one.
+Prove, print the journal, verify. The C version embeds the proof into the `verify`
+command as the string it came in, so it needs no JSON library; the C++ version does
+the same through [`wickra_zk.hpp`](../../bindings/c/include/wickra_zk.hpp).
 
 ## Build the library
 
@@ -13,15 +12,8 @@ From the workspace root:
 cargo build -p wickra-zk-c --release
 ```
 
-This produces, in `target/release/`:
-
-| Platform | Shared library | Link target |
-|----------|----------------|-------------|
-| Linux    | `libwickra_zk.so`     | `-lwickra_zk` |
-| macOS    | `libwickra_zk.dylib`  | `-lwickra_zk` |
-| Windows (MSVC) | `wickra_zk.dll` | `wickra_zk.dll.lib` (import lib) |
-
-A static library (`libwickra_zk.a` / `wickra_zk.lib`) is emitted alongside.
+On Linux or macOS. The first build compiles the prover's kernels and takes a while;
+`CC=clang CXX=clang++` makes it much shorter than g++.
 
 ## Build and run the examples
 
@@ -50,7 +42,7 @@ LD_LIBRARY_PATH=target/release ./prove        # macOS: DYLD_LIBRARY_PATH
 
 ## Usage shape
 
-Every call follows the same handle discipline: construct from a spec JSON, drive
-with command JSON, read the response, free the handle exactly once. `wickra_zk.h` is
-the whole contract; the C++ header, where one ships, wraps the handle in a
-move-only RAII type. See [`bindings/c/README.md`](../../bindings/c/README.md).
+Set `RISC0_DEV_MODE=1` before you start one of them. Without it the program makes a
+real proof and prints nothing for many minutes. `ctest` runs both this way, and a
+golden test beside them. The error codes are listed in
+[`bindings/c/README.md`](../../bindings/c/README.md).

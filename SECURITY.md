@@ -2,12 +2,11 @@
 
 ## Supported versions
 
-wickra-zk is in early development. Security fixes are applied to the latest
-release, `0.2.3`.
+Security fixes are applied to the latest release, `0.2.4`.
 
 | Version | Supported |
 |---------|-----------|
-| `0.2.3` (latest) | ✅ |
+| `0.2.4` (latest) | ✅ |
 
 ## Reporting a vulnerability
 
@@ -15,8 +14,22 @@ Please report security issues privately through GitHub's
 [private vulnerability reporting](https://github.com/wickra-lib/wickra-zk/security/advisories/new).
 Do not open a public issue for a suspected vulnerability.
 
-We aim to acknowledge a report within 72 hours and to provide a remediation
+We acknowledge a report within 5 working days and aim to provide a remediation
 timeline after triage.
+
+## Where the `GUEST_ID` you pin should come from
+
+Each release carries the guest program, `wickra-zk-guest.bin`, and its image id,
+`guest-image-id.json`. Both are attested, as are the crates, wheels, sdist, NuGet
+packages, jar and C ABI archives:
+
+```bash
+gh attestation verify guest-image-id.json --repo wickra-lib/wickra-zk
+```
+
+How to read the answer, the npm provenance, the signed tag and the rules for
+dependencies are on
+[Releases and supply chain](https://docs.wickra.org/Releases-and-Supply-Chain).
 
 ## Trust model — what a proof does and does not attest
 

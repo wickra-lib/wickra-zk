@@ -6,6 +6,55 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-27
+
+Corrected documentation and refreshed dependencies; the library code is unchanged.
+
+### Changed
+
+- **Built on wickra-core 2.2.2.** Fifteen bounded oscillators, among them
+  `Stochastic`, `WilliamsR`, `Cmo` and `Tsi`, stay inside their documented range at
+  saturation; other values of these indicators move by at most a few units in the last
+  place.
+- **The family pins follow the owners' releases.** `wickra-backtest` =0.2.3 ->
+  =0.2.4, `wickra-proof-core` =0.2.3 -> =0.2.4 -- the exact pins this repository
+  keeps on its siblings move to the versions those repositories release in the
+  same train, and every tracked lockfile follows.
+- **The guest follows them too.** Its manifest pins and lock take the same
+  releases, so the guest is rebuilt from the `guest-build` job's reproducible
+  artefact and the image id moves from `5ad278be…` to
+  **`60d7f14277ebc17628e3df7cb6a27884d4cea7001cf06067f5f7c50a7ab3eba8`**. The
+  committed real receipt (`golden/proofs/momentum.json`) is re-proved for the
+  new guest; its journal is unchanged apart from the `guest_id` it carries.
+- **A release is not measured by Codecov.** A version bump changes generated
+  version strings, which counted as untested lines; the tests run as before.
+- **macOS is tested once, after the merge.** `ci.yml` runs a pull request on
+  Linux; the push to `main` adds one macOS job that runs the same steps
+  for every binding, and a release publishes only once that run is green.
+- **A release no longer asks Maven Central for its own version.** The check
+  whether a version is already on Maven Central read it with `mvn help:evaluate`,
+  which first downloads maven-help-plugin from Central; under Central's
+  throttling (429) that download failed a release's Maven job. The version is
+  now read from `bindings/java/pom.xml` directly.
+- **The READMEs say where the packages run.** Several promised Windows binaries;
+  RISC Zero's prover has no Windows host, and every native package is for Linux and
+  macOS. Node.js 22 is required, not 20, and the benchmark section has figures. The
+  C# README names the four runtime packages that carry the prover.
+- **Dependency updates from Dependabot (#121-#124):** `@napi-rs/cli` 3.11.1 and
+  `es-toolkit` 1.54.0 in the Node.js lock file, `Microsoft.NET.Test.Sdk` 18.12.0
+  and thirteen GitHub Actions.
+
+### Security
+
+- **`Cargo.lock` takes `serde_json` 1.0.157, `serde` 1.0.230 and
+  `pin-project-lite` 0.2.19:** `cargo deny check` failed on the advisories of
+  `serde_json` 1.0.154 (RUSTSEC-2026-0649, -0650, -0659) and on the yanked
+  `serde` 1.0.229. The guest and its builder take `serde_json` 1.0.157 as well:
+  the guest parses the strategy a prover hands it.
+- **`ark-crypto-primitives` 0.5.1 in every lock file that has it
+  (RUSTSEC-2026-0664).** 0.5.0 accepted a Merkle multi-proof in which only the
+  first opening was valid. It reaches this repository through risc0's Groth16 path.
+
 ## [0.2.3] - 2026-11-27
 
 A release of the build and release pipeline; the library code is unchanged.
@@ -648,7 +697,8 @@ dependency tree and toolchain pins.
   links, sync-metadata, nightly prove/bench, tag-gated release).
 - Documentation set: `docs/{ARCHITECTURE,ZK,DETERMINISM,PROVING,Cookbook}.md`.
 
-[Unreleased]: https://github.com/wickra-lib/wickra-zk/compare/v0.2.3...HEAD
+[Unreleased]: https://github.com/wickra-lib/wickra-zk/compare/v0.2.4...HEAD
+[0.2.4]: https://github.com/wickra-lib/wickra-zk/compare/v0.2.3...v0.2.4
 [0.2.3]: https://github.com/wickra-lib/wickra-zk/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/wickra-lib/wickra-zk/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/wickra-lib/wickra-zk/compare/v0.2.0...v0.2.1

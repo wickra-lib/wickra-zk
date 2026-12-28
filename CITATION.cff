@@ -2,14 +2,13 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "wickra-zk"
 abstract: >-
-  A test runner for trading strategies built on the Wickra backtest engine:
-  golden-pins a strategy's BacktestReport, catches regressions in CI, and
-  property-tests strategies against fuzzed market data. The core is a data-driven
-  library exposed as a JSON-over-C-ABI API in ten languages, with a reference CLI
-  and a reusable composite GitHub Action.
+  Zero-knowledge proofs of backtests, built on the Wickra backtest engine and the
+  RISC Zero zkVM: a receipt shows that the pinned program ran a backtest honestly
+  and makes its report hash and metrics public, while the candles and the strategy
+  stay private. The hash is the one wickra-proof computes for the same report.
 type: software
-version: "0.2.3"
-date-released: "2026-11-27"
+version: "0.2.4"
+date-released: "2026-12-27"
 authors:
   - alias: kingchenc
     website: "https://wickra.org"
@@ -21,7 +20,7 @@ license:
 keywords:
   - trading
   - backtesting
-  - testing
-  - regression
-  - continuous-integration
+  - zero-knowledge
+  - zkvm
+  - verification
   - finance

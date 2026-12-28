@@ -1,7 +1,8 @@
 # Wickra ZK examples — C#
 
-Runnable C# examples for the [Wickra ZK C# binding](../../bindings/csharp). The binding consumes the C ABI
-library through P/Invoke, so build it once before running anything:
+`Prove/Program.cs` proves the strategy in [`specs/momentum.json`](../specs) over
+[`data/BTCUSDT.csv`](../data) with the [C# binding](../../bindings/csharp),
+verifies the result and prints the public journal. Linux or macOS:
 
 ```bash
 cargo build -p wickra-zk-c --release
@@ -9,14 +10,15 @@ cargo build -p wickra-zk-c --release
 
 ## Run
 
-As the CI examples job runs it, from the repository root:
-
 ```bash
-dotnet run --project examples/csharp/Prove
+RISC0_DEV_MODE=1 dotnet run --project examples/csharp/Prove
 ```
+
+CI runs it the same way and compares the report hash. Leave the variable out for a
+real proof, and plan for the time it takes.
 
 ## The examples
 
 | Example | What it does |
 |---------|--------------|
-| `Prove/Program.cs` | Prove a backtest in zero knowledge from .NET, then verify the proof. |
+| `Prove/Program.cs` | `prove`, then `verify` on the answer, then `verify: valid` or `INVALID`. |

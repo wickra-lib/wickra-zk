@@ -17,35 +17,21 @@
 
 ## Install
 
-Use the published **`wickra-zk-go`** module, which bundles the prebuilt C ABI
-library for every platform, so `go get` + `go build` works with no extra steps
-(a C compiler is still required, as the binding uses cgo):
-
 ```bash
 go get github.com/wickra-lib/wickra-zk-go
+# linux and darwin, amd64 and arm64; cgo, so with a C compiler.
+# GOOS=windows does not link: the prover does not exist there.
 ```
-
-`wickra-zk-go` is generated from this directory by the release pipeline: it mirrors
-the Go sources, the vendored C ABI header (`include/wickra_zk.h`) and the prebuilt
-libraries under `lib/<goos>_<goarch>/`. On Linux/macOS the library path is baked
-in via rpath; on Windows the DLL must be discoverable at run time (next to the
-executable or on `PATH`).
 
 ### Building from this repository (contributors)
 
-This `bindings/go` directory is the development source. To build it directly,
-compile the C ABI hub and stage the library into the per-platform directory cgo
-links against:
-
 ```bash
-cargo build -p wickra-zk-c --release
-mkdir -p bindings/go/lib/linux_amd64                 # match your GOOS_GOARCH
+cargo build -p wickra-zk-c --release                 # the prover, about half an hour the first time on four cores
+mkdir -p bindings/go/lib/linux_amd64                 # your GOOS_GOARCH
 cp target/release/libwickra_zk.so    bindings/go/lib/linux_amd64/   # Linux
 cp target/release/libwickra_zk.dylib bindings/go/lib/darwin_arm64/  # macOS (arm64)
-cp target/release/wickra_zk.dll      bindings/go/lib/windows_amd64/ # Windows
+cd bindings/go && RISC0_DEV_MODE=1 go test ./...
 ```
-
-Then, with the library on the loader path, run `go test ./...` from this directory.
 
 ## Quick start
 
@@ -76,41 +62,27 @@ func main() {
 
 ### Commands
 
-| Command | Payload | Response |
-|---------|---------|----------|
-| `prove` | `{spec: {strategy, dataset_commitment?}, candles}` | `{receipt, journal, version}` |
-| `commit` | `{candles}` | `{dataset_commitment}` |
-| `verify` | `{proof}` | `{report_hash, dataset_commitment, guest_id, sharpe, pnl, n_trades}` |
-| `version` | — | `{version, guest_id}` |
-
-The envelope is documented once, in
+`prove`, `verify`, `commit` and `version`; what each one takes and answers is
+specified in
 [docs/ZK.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/ZK.md#the-command-envelope).
-`dataset_commitment` may be omitted from a `prove` spec; the host computes it
-from the candles. Proving runs a zkVM: seconds to minutes.
+Store the answer of `prove` as it is: that string is the `proof` a `verify` wants.
+`Command` returns when the zkVM is done, so give a proof its own goroutine.
 
 Domain errors are reported in-band as `{"ok":false,"error":"…"}`; the Go
 `error` is reserved for ABI-level failures (a null argument, a caught panic).
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of cgo over the C ABI, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
-[BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md).
+With `RISC0_DEV_MODE=1` the guest runs without being proved, 237 ms for 48 bars:
+that is what your tests should use. The real proof of the same bars is a matter of
+17 minutes on a small machine
+([BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md)).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-zk>
-- **Docs** (guides, spec reference, cookbook): <https://zk.wickra.org>
-- **Runnable example:** [`examples/go/`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/go)
-
-Wickra ZK ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **Go API page:** <https://zk.wickra.org/api/go>
+- **Example:** [`examples/go/prove.go`](https://github.com/wickra-lib/wickra-zk/blob/main/examples/go/prove.go)
+- **Recipes:** [Cookbook.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/Cookbook.md)
 
 ## Security
 

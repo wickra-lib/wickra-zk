@@ -11,25 +11,18 @@
 
 ---
 
-**Wickra ZK — for C / C++. `cargo build -p wickra-zk-c --release` — a prebuilt shared/static library plus a generated `wickra_zk.h`, no system dependencies.**
+**Wickra ZK — for C / C++. prover and verifier in one library, for Linux and macOS.**
 
-The hub every C-capable language links against: C, C++, C#, Go, Java and R all
-reach wickra-zk through this library rather than through their own bindings to
-Rust.
+`wickra_zk.h` has one working function, `wickra_zk_command`. It proves a backtest,
+checks somebody else's proof, or commits to a dataset. The C#, Go, Java and R
+packages call the same function.
 
 ## Install
 
-Grab the prebuilt header + library for your platform from the
-[GitHub releases](https://github.com/wickra-lib/wickra-zk/releases) — each archive
-has `wickra_zk.h`, the C++ wrapper where the binding ships one, and the shared/static
-library — or build from source:
-
-```bash
-cargo build -p wickra-zk-c --release
-# -> target/release/libwickra_zk.{so,dylib} or wickra_zk.dll (+ import lib) + a staticlib
-```
-
-Then compile against the header and link the library.
+There are four archives, `wickra-zk-c-<target>.tar.gz`, on the
+[releases page](https://github.com/wickra-lib/wickra-zk/releases): Linux and macOS,
+each for x86-64 and arm64. RISC Zero's prover has no Windows host, so there is no
+Windows archive; on Windows, run it in WSL.
 
 ### Building from this repository (contributors)
 
@@ -44,7 +37,7 @@ directory, and CI checks the committed copy for drift.
 
 ## Quick start
 
-[`examples/c/prove.c`](https://github.com/wickra-lib/wickra-zk/blob/main/examples/c/prove.c) is the runnable example the CI smoke job executes; in full:
+[`examples/c/prove.c`](https://github.com/wickra-lib/wickra-zk/blob/main/examples/c/prove.c) proves an EMA cross over twelve candles and verifies its own proof:
 
 ```c
 /* A minimal C example: prove a (strategy, candles) pair through the wickra-zk
@@ -244,24 +237,16 @@ auto out = p.command(R"({"cmd":"version"})");
 
 ## Benchmark
 
-Every binding forwards to the same data-driven Rust core, so what this one adds is
-the call overhead of the C ABI itself, not a different result. The core's throughput is
-measured by the repository's benchmark suite and the nightly `bench.yml` run; the
-numbers, the machine and how to reproduce them are in the repository
+On a four-core runner a real proof of 48 bars took 17 min 37 s, checking it 19 ms.
+Mind the length-out protocol here: asking `wickra_zk_command` for the length of a
+`prove` answer proves, so call it once with a large buffer. Figures and machine:
 [BENCHMARKS.md](https://github.com/wickra-lib/wickra-zk/blob/main/BENCHMARKS.md).
 
 ## Documentation
 
-The full guide, the spec reference and the API documentation live in the main
-repository and the documentation site:
-
-- **Repository:** <https://github.com/wickra-lib/wickra-zk>
-- **Docs** (guides, spec reference, cookbook): <https://zk.wickra.org>
-- **Runnable example:** [`examples/c/`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/c)
-
-Wickra ZK ships native bindings for Python, Node.js, WASM and Rust, plus a C ABI hub that any
-C-capable language (C, C++, C#, Go, Java, R) links against — all forwarding to the
-same data-driven, `unsafe`-forbidden Rust core.
+- **API page:** <https://zk.wickra.org/api/c>
+- **What a proof says and what it does not:** [ZK.md](https://github.com/wickra-lib/wickra-zk/blob/main/docs/ZK.md)
+- **Examples:** [`prove.c` and `prove.cpp`](https://github.com/wickra-lib/wickra-zk/tree/main/examples/c); try them with `RISC0_DEV_MODE=1` first
 
 ## Security
 
