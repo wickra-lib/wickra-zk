@@ -20,6 +20,12 @@ Corrected documentation and refreshed dependencies; the library code is unchange
   =0.2.4, `wickra-proof-core` =0.2.3 -> =0.2.4 -- the exact pins this repository
   keeps on its siblings move to the versions those repositories release in the
   same train, and every tracked lockfile follows.
+- **The guest follows them too.** Its manifest pins and lock take the same
+  releases, so the guest is rebuilt from the `guest-build` job's reproducible
+  artefact and the image id moves from `5ad278be…` to
+  **`60d7f14277ebc17628e3df7cb6a27884d4cea7001cf06067f5f7c50a7ab3eba8`**. The
+  committed real receipt (`golden/proofs/momentum.json`) is re-proved for the
+  new guest; its journal is unchanged apart from the `guest_id` it carries.
 - **A release is not measured by Codecov.** A version bump changes generated
   version strings, which counted as untested lines; the tests run as before.
 - **macOS is tested once, after the merge.** `ci.yml` runs a pull request on
@@ -43,10 +49,11 @@ Corrected documentation and refreshed dependencies; the library code is unchange
 - **`Cargo.lock` takes `serde_json` 1.0.157, `serde` 1.0.230 and
   `pin-project-lite` 0.2.19:** `cargo deny check` failed on the advisories of
   `serde_json` 1.0.154 (RUSTSEC-2026-0649, -0650, -0659) and on the yanked
-  `serde` 1.0.229. The guest's own lock file is unchanged, and so is its image id.
-- **`ark-crypto-primitives` 0.5.1 in `Cargo.lock` (RUSTSEC-2026-0664).** 0.5.0
-  accepted a Merkle multi-proof in which only the first opening was valid. It
-  reaches this repository through risc0's Groth16 path.
+  `serde` 1.0.229. The guest and its builder take `serde_json` 1.0.157 as well:
+  the guest parses the strategy a prover hands it.
+- **`ark-crypto-primitives` 0.5.1 in every lock file that has it
+  (RUSTSEC-2026-0664).** 0.5.0 accepted a Merkle multi-proof in which only the
+  first opening was valid. It reaches this repository through risc0's Groth16 path.
 
 ## [0.2.3] - 2026-11-27
 
