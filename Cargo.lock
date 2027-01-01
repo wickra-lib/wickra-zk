@@ -5031,7 +5031,7 @@ checksum = "d2f27349af2d1c4a196aced3681f5645b8f51cef3a965313a3402899f166207a"
 
 [[package]]
 name = "wickra-zk"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "clap",
  "serde_json",
@@ -5040,7 +5040,7 @@ dependencies = [
 
 [[package]]
 name = "wickra-zk-bench"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "codspeed-criterion-compat",
  "serde_json",
@@ -5049,14 +5049,14 @@ dependencies = [
 
 [[package]]
 name = "wickra-zk-c"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "wickra-zk-host",
 ]
 
 [[package]]
 name = "wickra-zk-example"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "serde_json",
  "wickra-zk-host",
@@ -5064,7 +5064,7 @@ dependencies = [
 
 [[package]]
 name = "wickra-zk-host"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "proptest",
  "risc0-zkvm",
@@ -5078,11 +5078,11 @@ dependencies = [
 
 [[package]]
 name = "wickra-zk-methods"
-version = "0.2.4"
+version = "0.2.5"
 
 [[package]]
 name = "wickra-zk-node"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "napi",
  "napi-build",
@@ -5092,7 +5092,7 @@ dependencies = [
 
 [[package]]
 name = "wickra-zk-python"
-version = "0.2.4"
+version = "0.2.5"
 dependencies = [
  "pyo3",
  "wickra-zk-host",

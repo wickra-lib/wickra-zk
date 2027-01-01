@@ -9,7 +9,7 @@ These four lines, then the journal. The hash is the same in every language, and 
 compares it:
 
 ```text
-wickra-zk 0.2.4
+wickra-zk 0.2.5
 guest_id: <the image id the host pins -- see the release notes>
 report_hash: 1ec948078c8a02f92a0e7d28f9845a84f89aa1e1d0f87449c01389dd16dd6a53
 verify: valid
