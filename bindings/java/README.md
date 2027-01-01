@@ -33,14 +33,14 @@ Maven:
 <dependency>
   <groupId>org.wickra</groupId>
   <artifactId>wickra-zk</artifactId>
-  <version>0.2.4</version>
+  <version>0.2.5</version>
 </dependency>
 ```
 
 Gradle:
 
 ```kotlin
-implementation("org.wickra:wickra-zk:0.2.4")
+implementation("org.wickra:wickra-zk:0.2.5")
 ```
 
 ### Building from this repository (contributors)

@@ -31,7 +31,7 @@ reason = "atomic-polyfill 1.0.3 is unmaintained, not vulnerable: a compile-time 
 
 [[IgnoredVulns]]
 id = "RUSTSEC-2026-0344"
-reason = "ruzstd 0.7.3: a tiny zstd input can exhaust memory. Fixed in 0.9.1, unreachable while risc0-zkvm 3.1 declares object ^0.36 (ruzstd <- object 0.36.7 <- risc0-zkvm <- wickra-zk-host). object only runs in risc0's profiler, which is built only when RISC0_PPROF_OUT is set and then parses the committed guest ELF, never input from outside. Revisit when risc0 moves."
+reason = "ruzstd 0.7.3: a tiny zstd input can exhaust memory. Fixed in 0.9.1, unreachable while risc0-zkvm 3.2 declares object ^0.36 (ruzstd <- object 0.36.7 <- risc0-zkvm <- wickra-zk-host). object only runs in risc0's profiler, which is built only when RISC0_PPROF_OUT is set and then parses the committed guest ELF, never input from outside. Revisit when risc0 moves."
 
 # The zip 2.4.2 entries (RUSTSEC-2026-0367/0368/0369, GHSA-m665-v7pm-7grj,
 # GHSA-8hxf-qr8p-62x4, GHSA-q7v9-x93c-xqv3) were removed with the move to

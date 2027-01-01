@@ -16,7 +16,7 @@ members = ["bindings/c", "bindings/python", "bindings/node",
 exclude = ["fuzz", "guest/methods/guest", "guest/builder"]
 
 [workspace.package]
-version = "0.2.4"
+version = "0.2.5"
 edition = "2021"
 rust-version = "1.90"
 license = "MIT OR Apache-2.0"
@@ -41,10 +41,12 @@ clap = { version = "4", features = ["derive"] }
 # in-process prover risc0 runs `r0vm` as a subprocess -- for dev-mode receipts
 # too -- so every crate, wheel and native package would need the risc0
 # toolchain installed beside it; with it, a `pip install` or a
-# `cargo install` is the whole prover. The floor is 3.1: a receipt carries the
-# verifier parameters digest of the version that proved it, and a 3.0 verifier
-# rejects a 3.1 receipt, so no lockfile here may resolve below it.
-risc0-zkvm = { version = "3.1", default-features = false, features = ["std"] }
+# `cargo install` is the whole prover. The floor is 3.2: every verifier
+# before it accepts receipts forged for a false statement (RUSTSEC-2026-0743
+# to -0746), and a receipt carries the verifier parameters digest of the
+# version that proved it, so 3.1 and 3.2 reject each other's receipts. No
+# lockfile here may resolve below it.
+risc0-zkvm = { version = "3.2", default-features = false, features = ["std"] }
 # Pinned to exact published releases. They were git revs while the siblings
 # were unreleased; a git rev never goes red, it only gets older, and cargo
 # treats "this git URL at rev X" and the registry as different sources, so a
