@@ -31,6 +31,12 @@ proof you rely on anew: a proof made by an earlier version does not verify here.
   no build can resolve a version that accepts forged receipts. `risc0-groth16` moves
   to 3.0.7, the rv32im, recursion and keccak circuits to 4.2.0, `risc0-build` to
   3.0.8, and the pinned toolchain in CI to 3.2.0.
+- **The guest is rebuilt on RISC Zero 3.2.0** from the `guest-build` job's
+  reproducible artefact, and the image id moves from `60d7f142…` to
+  **`fec692e62c5859791d4550597f09fb0885fbbca6f3707520a92f662b2660b1dd`**. Whoever pins
+  the image id pins this one. The committed real receipt
+  (`golden/proofs/momentum.json`) is proved anew for it; its journal is unchanged
+  apart from the `guest_id` it carries.
 
 ## [0.2.4] - 2026-12-27
 
