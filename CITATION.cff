@@ -7,8 +7,8 @@ abstract: >-
   and makes its report hash and metrics public, while the candles and the strategy
   stay private. The hash is the one wickra-proof computes for the same report.
 type: software
-version: "0.2.4"
-date-released: "2026-12-27"
+version: "0.2.5"
+date-released: "2027-01-01"
 authors:
   - alias: kingchenc
     website: "https://wickra.org"
