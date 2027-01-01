@@ -46,9 +46,9 @@ needs the risc0 toolchain (the guest compiler):
 
 ```bash
 curl -L https://risczero.com/install | bash
-rzup install cargo-risczero 3.0.6   # the risc0-zkvm crate version
+rzup install cargo-risczero 3.2.0   # the risc0-zkvm crate version
 rzup install rust
-rzup install r0vm 3.0.6
+rzup install r0vm 3.2.0
 ```
 
 Most host tests run in **dev-mode** (`RISC0_DEV_MODE=1`), which produces a fake

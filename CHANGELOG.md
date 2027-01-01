@@ -6,6 +6,38 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+Every wickra-zk before this release accepts forged proofs. Update, and make every
+proof you rely on anew: a proof made by an earlier version does not verify here.
+
+### Security
+
+- **RISC Zero 3.2.0, for RUSTSEC-2026-0743, RUSTSEC-2026-0744, RUSTSEC-2026-0745 and
+  RUSTSEC-2026-0746.** In RISC Zero up to 3.1.0 a prover can make a receipt that
+  verifies for a false statement: any journal, under any image id. Here that means a
+  proof of a Sharpe ratio, a PnL or a trade count that no backtest ever produced, and
+  `verify` accepts it.
+  - **Affected:** every published version, 0.1.0 to 0.2.4, in every language. What is
+    affected is the verifier, so checking an old proof again with an old version says
+    nothing about it.
+  - **What to do:** update the verifying side first, then the proving side, and
+    prove again whatever you still rely on. There is no workaround in the old versions.
+  - **Old proofs are refused.** RISC Zero's circuits changed, so a receipt made by
+    0.2.4 or earlier does not verify here, honest or not, and a receipt made here does
+    not verify in an earlier version. The format of the proof file is the same.
+
+### Changed
+
+- **`risc0-zkvm` 3.1 -> 3.2 is the floor** in the workspace and the guest manifest, so
+  no build can resolve a version that accepts forged receipts. `risc0-groth16` moves
+  to 3.0.7, the rv32im, recursion and keccak circuits to 4.2.0, `risc0-build` to
+  3.0.8, and the pinned toolchain in CI to 3.2.0.
+- **The guest is rebuilt on RISC Zero 3.2.0** from the `guest-build` job's
+  reproducible artefact, and the image id moves from `60d7f142…` to
+  **`fec692e62c5859791d4550597f09fb0885fbbca6f3707520a92f662b2660b1dd`**. Whoever pins
+  the image id pins this one. The committed real receipt
+  (`golden/proofs/momentum.json`) is proved anew for it; its journal is unchanged
+  apart from the `guest_id` it carries.
+
 ## [0.2.4] - 2026-12-27
 
 Corrected documentation and refreshed dependencies; the library code is unchanged.
