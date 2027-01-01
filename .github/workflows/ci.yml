@@ -209,11 +209,11 @@ jobs:
       - uses: ./.github/actions/setup-rust
         with:
           components: llvm-tools-preview
-      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.87.32 (cargo-llvm-cov)
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.87.32 (cargo-llvm-cov)
         with:
           tool: cargo-llvm-cov
       - run: cargo llvm-cov -p wickra-zk-host --lcov --output-path lcov.info
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         if: ${{ !startsWith(github.head_ref, 'release/') && !startsWith(github.event.head_commit.message, 'release:') }}
         with:
           files: lcov.info
@@ -240,7 +240,7 @@ jobs:
           # with a codegen ICE unrelated to this code. Move the date deliberately,
           # in every repo at once.
           toolchain: nightly-2026-07-01
-      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.87.32 (cargo-fuzz)
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.87.32 (cargo-fuzz)
         with:
           tool: cargo-fuzz
       # An explicit target: cargo-fuzz's default detection has picked the musl
@@ -386,7 +386,7 @@ jobs:
           echo "$out" | grep -q 'verify: valid'
           echo "$out" | grep -q "report_hash: $EXAMPLE_HASH"
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         id: setup_node_examples
         continue-on-error: true
         with:
@@ -397,7 +397,7 @@ jobs:
         shell: bash
       - name: Retry the toolchain download
         if: steps.setup_node_examples.outcome == 'failure'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
       - name: Node.js
@@ -488,7 +488,7 @@ jobs:
           echo "$out" | grep -q 'verify: valid'
           echo "$out" | grep -q "report_hash: $EXAMPLE_HASH"
 
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           use-public-rspm: true
       - name: R
@@ -512,7 +512,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+      - uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:
           tool: cargo-deny
       - run: cargo deny check
@@ -543,7 +543,7 @@ jobs:
       # scanner, so the format is stated explicitly instead of renaming them. A
       # new file there needs a line here.
       - name: osv-scanner
-        uses: google/osv-scanner-action/osv-scanner-action@32d3cd482bdadfb38b186c0ad1b031902d55d932 # v2.7.1
+        uses: google/osv-scanner-action/osv-scanner-action@b063649de1d90608953d3544d68935524358a428 # v2.8.1
         with:
           scan-args: |-
             --recursive
@@ -604,7 +604,7 @@ jobs:
       - uses: ./.github/actions/setup-rust
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
       - name: Install cargo-semver-checks
-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         timeout-minutes: 10 # fail fast on a stuck download instead of hanging the job
         with:
           tool: cargo-semver-checks
@@ -734,7 +734,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: release-target
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: ${{ matrix.node-version }}
           cache: npm
@@ -776,7 +776,7 @@ jobs:
         with:
           workspaces: bindings/wasm
       - name: Install wasm-pack
-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:
           tool: wasm-pack
       # The crate's own unit tests, natively: the envelope answers verify,
@@ -794,7 +794,7 @@ jobs:
       - name: Build the wasm binding (nodejs target)
         run: wasm-pack build --target nodejs --out-dir pkg-node
         working-directory: bindings/wasm
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         id: setup_node_wasm
         continue-on-error: true
         with:
@@ -805,7 +805,7 @@ jobs:
         shell: bash
       - name: Retry the toolchain download
         if: steps.setup_node_wasm.outcome == 'failure'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
       # An explicit glob rather than `node --test tests/`: Node 22 reads a bare
@@ -841,7 +841,7 @@ jobs:
         with:
           shared-key: release
       - name: Install cbindgen
-        uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        uses: taiki-e/install-action@f3a5dec8ce3745cc672898b7480dc5425573cb87 # v2.91.8
         with:
           tool: cbindgen
           # install-action ships no cbindgen and falls back to cargo-binstall. Its
@@ -1065,7 +1065,7 @@ jobs:
           shared-key: release
       - name: Build the C ABI library
         run: cargo build -p wickra-zk-c --release
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           r-version: "release"
           use-public-rspm: true
@@ -1320,7 +1320,7 @@ jobs:
           PYTHON_VERSION: "3.13"
       # node
       - uses: ./.github/actions/setup-metal
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
           cache: npm
@@ -1332,7 +1332,7 @@ jobs:
       - name: Run Node tests (Node 22)
         run: cd bindings/node && node --test
       - uses: ./.github/actions/setup-metal
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "24"
           cache: npm
@@ -1445,7 +1445,7 @@ jobs:
         env:
           WKZK_INC: "${{ github.workspace }}/bindings/c/include"
           WKZK_LIB: "${{ github.workspace }}/target/release"
-      - uses: r-lib/actions/setup-r@f9a764fea8d5c63df6ef9a5c7795bf7deb5d7e05 # v2.14.0
+      - uses: r-lib/actions/setup-r@1e03434f9fdf4224c0fdecbfa86c12cc9505979a # v2.14.1
         with:
           r-version: "release"
           use-public-rspm: true
